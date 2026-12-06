@@ -1,13 +1,19 @@
 # ionic react app example
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Build and run
+
+Tested with Node 18 (react-scripts 5.0.1, built on GitHub Actions with the same versions)
+
 ```bash
-npm i
-npm run build
-npx serve build/
+npm ci --legacy-peer-deps
+export NODE_OPTIONS=--openssl-legacy-provider # needed on Node 17+
+npm start                                     # dev server: http://localhost:3000
+npm run build                                 # production build into build/
+npx serve build/                              # http://localhost:5000
 ```
 
-open http://localhost:5000/ in your browser
+`--legacy-peer-deps` is required: `@ionic/react` 0.0.5 declares a peer dependency on react-router 5
 
 Inspired by [this](https://www.youtube.com/playlist?list=PLtKjv92L0ihBWO6NtZhXEsR9NXf7Uf_ki) series
 
